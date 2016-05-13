@@ -39,6 +39,6 @@ If you want to implement an own locating strategy, you have to do following step
 - Create your `By` implementation (like `ByJQuery`)
 - Create an implementation of `LocatorBuilder` (This class is responsible for creating an instance of your `By` implementation by converting your Locator-annotation. For example see `JQueryLocatorBuilder` implementation).
 
-That's all. You don't have to instantiate the locator builder or registered as spring bean. This will be done by *Vani*
+That's all. You don't have to instantiate the locator builder. This will be done by *Vani*
 
 
