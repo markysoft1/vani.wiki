@@ -20,12 +20,16 @@
 ```java
  @FindBy(id = "${content.id.login.username}")
 ```
-
-Additionally, *Vani* gives you the possibility to use jQuery's selectors. So you are more flexible and jQuery's selectors are better than Selenium's one. 
+### JQuery Selector
+Additionally, *Vani* gives you the possibility to use jQuery's selectors. So you are more flexible and they are more powerful than Selenium's one. 
 For example:
 ```java
- @FindByJQuery("${content.jq.login.password}")
+ @FindByJQuery("${content.jq.searchInput}")
+ private JQueryElement inputSearch;
 ```
+In the above example, we use the `JQueryElement` class as type for our field. It's also possible to use the normal `WebElement` class, because `JQueryElement` is only a subclass of it, which provides some jQuery function counterparts.
+
+For more information about using jQuery, see .
 
 
 
