@@ -29,7 +29,7 @@ For example:
 ```
 In the above example, we use the `JQueryElement` class as type for our field. It's also possible to use the normal `WebElement` class, because `JQueryElement` is only a subclass of it, which provides some jQuery function counterparts.
 
-For more information about using jQuery, see .
+For more information about using jQuery, please see [jQuery Integration](https://github.com/markysoft1/vani/wiki/jQuery-integration).
 
 
 
