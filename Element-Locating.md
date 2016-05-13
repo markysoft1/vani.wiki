@@ -1,5 +1,5 @@
-# Element Locating and Page Objects
-## Element Locating
+# Element Locating
+## Selenium Selectors
 *Selenium* brings some annotations for declaring specific locating strategy of elements. These are following:
 - **FindBys** - allows you to declare multiple selectors at once with *AND* conjunction (all selectors must be fulfilled)
 ```java
@@ -20,7 +20,7 @@
 ```java
  @FindBy(id = "${content.id.login.username}")
 ```
-### JQuery Selector
+## JQuery Selectors
 Additionally, *Vani* gives you the possibility to use jQuery's selectors. So you are more flexible and they are more powerful than Selenium's one. 
 For example:
 ```java
@@ -29,7 +29,16 @@ For example:
 ```
 In the above example, we use the `JQueryElement` class as type for our field. It's also possible to use the normal `WebElement` class, because `JQueryElement` is only a subclass of it, which provides some jQuery function counterparts.
 
-For more information about using jQuery, please see [jQuery Integration](https://github.com/markysoft1/vani/wiki/jQuery-integration).
+The [regex selector](http://james.padolsey.com/javascript/regex-selector-for-jquery/) can also be used in the `@FindByJQuery` annotation. 
 
+For more information about using jQuery, please see [jQuery Integration](https://github.com/markysoft1/vani/wiki/jQuery-integration) or for complete documentation about all [jQuery selectors](https://api.jquery.com/category/selectors/).
+
+## Custom Selectors
+If you want to implement an own locating strategy, you have to do following steps:
+- Create your Locator-annotation (like `@FindByJQuery`)
+- Create your `By` implementation (like `ByJQuery`)
+- Create an implementation of `LocatorBuilder` (This class is responsible for creating an instance of your `By` implementation by converting your Locator-annotation. For example see `JQueryLocatorBuilder` implementation).
+
+That's all. You don't have to instantiate the locator builder or registered as spring bean. This will be done by *Vani*
 
 
