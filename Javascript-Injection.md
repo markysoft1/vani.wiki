@@ -88,8 +88,12 @@ return <functionName>.apply(null,arguments);
 
 To provide your own call function, you must declare following: 
 ```java
- @JsCallFunction("classpath:vani-jquery-call.js")
- public String call(@GlobalReference String reference,@JsFunctionName String functionName,@JsFunctionArguments Object... args);
+@JsCallFunction("classpath:<sourceFile>.js")
+public String call(@JsFunctionName String functionName,@JsFunctionArguments Object... args);
+
+//example with jQuery call function
+@JsCallFunction("classpath:vani-jquery-call.js")
+public String call(@GlobalReference String reference,@JsFunctionName String functionName,@JsFunctionArguments Object... args);
 ``` 
 
 JQuery call function source:
