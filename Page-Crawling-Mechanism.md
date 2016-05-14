@@ -1,5 +1,9 @@
 # Page Crawling Mechanism
-*Vani* provides support for writing a basic page crawler test, which should open specific pages. You must only provide a page handler. These classes will be noticed if a specific page was opened by the crawler. The handler also declares the url patterns for pages, which should be opened by the crawler.
+*Vani* provides support for writing a basic page crawler test, which should open specific pages. You must only provide a page handler. These classes will be noticed if a specific page was opened by the crawler. The handler also declares the url patterns for pages, which should be visited by the crawler.
+
+If the start page for crawling doesn't contain any applicable urls, no more pages will be opened and the crawler does nothing. The crawler doesn't open all links on your pages. Only links matching specified patterns are opened.
+
+The crawler remembers visited urls. So the same url is only visited once. If the url contains a jsessionId, it will be ignored for checking whether it was already opened.
 
 ## Usage
 ### Page Handler
@@ -42,3 +46,25 @@ public void handle(TestFragment frag, WebDriver webDriver, String url) {
 }
 ```
 *You will always get a new instance of your `PageObject` or `FragmentObject`.*
+### `PageCrawler` class
+After you declares your handlers, you must start the crawling. This is done, by injecting the `PageCrawler` class and call one of its `start`-methods. The execution will be done in main thread, so the code after the `start`-statement will invoked as soon as crawling is finished.
+For example:
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration({ "/config/test-context.xml" })
+public class BrowsingTest {
+  @Page
+  @Startpage
+  private HomePage homePage;
+  @Autowired
+  private PageCrawler pageCrawler;
+
+  @Test
+  public void browse() {
+    ...
+    pageCrawler.start();
+    ...
+  }
+}
+```
+That's all.
