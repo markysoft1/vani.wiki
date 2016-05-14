@@ -7,7 +7,7 @@ If you working with *Vani*, you have to extend the *Vani*'s `PageObject` by your
 These classes provides useful methods and variables. For example, the `RegionObject` provides you the method and variable `$`, which is a helper for jQuery. So you can easy write `$('#header')`, which looks like in javascript. Moreover, they contain some variable and logic, which is necessary for working and locating by *Vani*.
 
 ## PageObject
-All your page object classes being handled by *Vani* must extends this `PageObject` class. If you want an instance of your class, you only have to annotate the field with `@Page` like in the following example:
+All your page object classes being handled by *Vani* must extend the `org.vani.core.locating.PageObject` class. If you want an instance of your class, you only have to annotate the field with `@Page` like in the following example:
 ```java
 @Page
 private HomePage homePage;
@@ -59,12 +59,10 @@ public class ContactForm extends FragmentObject {
 }
 ```
 ### Conditional Fragments
-With *Vani* you can declare multiple implementation for a fragment and declare a condition. For example:
+With *Vani* you can declare multiple implementation for a fragment. You have only to declare a condition for choosing the correct one. For example:
 ```java
 public abstract class UserServiceBox extends FragmentObject {
- public abstract boolean isUserLogged();
- public abstract void login(UserData userData);
- public abstract void logout();
+ ...
 }
 
 @ContentCondition("${content.jq.loginServiceBox}")
@@ -82,6 +80,6 @@ public class LoggedUserServiceBox extends UserServiceBox {
  ...
 }
 ```
-In the above example, the `LoginServiceBox` will only be used if there is no match for the specified selector. The second implementation `LoggedUserServiceBox ` is the default one.
+In the above example, the `LoginServiceBox` will only be used if there is a match for the *jQuery* selector specified by `@ContentCondition`'s value. The second implementation `LoggedUserServiceBox ` is the default one.
   
 **If you use conditional fragments, it's very important to call `invalidate` when page has changed, because the resolved implementation will be cached.**
