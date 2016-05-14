@@ -31,7 +31,23 @@ In the second example, the content of `website/scripts/my.js` will be appended t
 **Note:** If you use a classpath, you don't have to specify the fully qualified name except there are more files with some name.
 
 ### `@JavaScriptFunction`
-This annotation marks a js-interface method as js-function. So the method will be bound to the one js-script. You can declare the js-source as expression in this annotation or reference a function by providing its name.
+This annotation marks a js-interface method as js-function. So the method will be bound to the one of js-script. You can declare the js-source as expression in this annotation or reference a function by providing its name.
+```java
+@JavaScriptFunction(name = "doSomething")
+public String doSomething(WebDriver webDriver);
+
+//the same as the first one (you must only specify the name when it is different from method name)
+@JavaScriptFunction
+public String doSomething(WebDriver webDriver);
+
+//webDriver instance comes from spring context
+@JavaScriptFunction
+public String doSomething();
+
+@JavaScriptFunction("alert(arguments[0]);")
+public void alert(WebDriver webDriver,String message);
+```
+If you provide a `WebDriver` instance as parameter for js-interface method, this instance will be used for injecting and executing script. 
 
 ## Source Dependencies
 A Javascript can depends on other scripts. This means, that these scripts must be injected into the page before the current one is sent. For example, the jquery-interface depends on `VaniUtils`, because of handling *jQuery* elements (a uuid is used by caching). Therefore the `VaniUtils.uuid4()` will be needed:
@@ -61,3 +77,37 @@ public interface JQuery extends JQueryRegexSelectorPlugin {
 }
 ```
 In the above example, the source code of `JQueryRegexSelectorPlugin` will be appended to the one of `JQuery`.
+
+## Call Function
+This Javascript function is responsible for executing the function call. Selenium executes Javascript by creating an anonymous Javascript function. All your local variables and functions will be removed after the call is finished except you assign it to global variables.
+
+*Vani* uses following default function for calling your js functions:
+```java
+return <functionName>.apply(null,arguments);
+```
+
+To provide your own call function, you must declare following: 
+```java
+ @JsCallFunction("classpath:vani-jquery-call.js")
+ public String call(@GlobalReference String reference,@JsFunctionName String functionName,@JsFunctionArguments Object... args);
+``` 
+
+JQuery call function source:
+```javascript
+function(ref,functionName,arguments){
+  var target = $('html');
+  if(ref && window[ref]){
+    target = window[ref];
+  }
+  var result = target[functionName].apply(target,arguments);
+	
+  if(result instanceof jQuery){
+    var resultRef = 'vani.jqueryCache.' + vani.uuid4();
+    window[resultRef] = result;
+    return resultRef;
+  }
+  return result;
+}
+```
+
+
