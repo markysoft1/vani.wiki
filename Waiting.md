@@ -1,5 +1,5 @@
 # Waiting
-Implicit waits are automatically done by Selenium, but there are situations where this mechanism doesn't work correct or could not appliied. For that cases you must do some explicit waits. 
+Implicit waits are automatically done by Selenium, but there are situations where this mechanism doesn't work correct or could not be applied. For that cases you must do some explicit waits. 
 
 *Vani* provides some utilities for such situations like waiting until specific jQuery ajax call is finished or specific element is visible.
 
@@ -59,7 +59,7 @@ public SearchResultPage extends PageObject{
 ## `@Xhr`
 If you annotate method with this annotation, *Vani* will expect that the corresponding method causes a jQuery ajax call. So the framework will wait until the request is made or timeout (default 30 seconds) is reached.
 
-**Note:** For this feature, xhr tracking must be enabled. This is automatically done during first jQuery call by *Vani*, because the jQuery will be extended with a tracking logic. This code will save the url of all sent xhr request in a page cache.
+**Note:** For this feature, xhr tracking must be enabled. This is automatically done during first jQuery call by *Vani* for current page, because the jQuery will be extended with a tracking logic. This code will save the url of all sent xhr request in a page cache. For example:
 
 ```java
 public SomeFragment extends FragmentObject{
