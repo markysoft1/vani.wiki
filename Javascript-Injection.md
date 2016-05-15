@@ -81,7 +81,7 @@ In the above example, the source code of `JQueryRegexSelectorPlugin` will be app
 ## Call Function
 This Javascript function is responsible for executing the function call. Selenium executes Javascript by creating an anonymous Javascript function. All your local variables and functions will be removed after the call is finished except you assign it to global variables.
 
-*Vani* uses following default function for calling your js functions:
+*Vani* uses following default source for calling your js functions:
 ```java
 return <functionName>.apply(null,arguments);
 ```
@@ -92,6 +92,7 @@ To provide your own call function, you must declare following:
 public String call(@JsFunctionName String functionName,@JsFunctionArguments Object... args);
 
 //example with jQuery call function
+//@GlobalReference is only a helper mechanism to support a generic way for jQuery element caching
 @JsCallFunction("classpath:vani-jquery-call.js")
 public String call(@GlobalReference String reference,@JsFunctionName String functionName,@JsFunctionArguments Object... args);
 ``` 
@@ -113,5 +114,69 @@ function(ref,functionName,arguments){
   return result;
 }
 ```
+## Detection Script
+This Javascript code will be used to check, whether the Javascript source of corresponding js-interface must be injected into current page. If you don't provide such a code, the source will be injected for each js-interface call. For example: 
+```java
+@JavaScript(source = "classpath:jquery-2.2.1.js")
+public interface JQuery {
+  @DetectionScript("typeof jQuery !== 'undefined'")
+  public boolean isAvailable();
+}
+```
+For each method call of associated js-interface, the detection script will be executed.
 
+## `@JsTypeHandler`
+If your js-interface defines a return type, which is not supported by `JavascriptExecutor`, *Vani* tries to find a `TypeHandler`, which is able to convert to the declared return type. 
 
+For example, the jquery interface returns JQueryElement, but the Javascript function returns only the reference as `String` for cached jQuery object. Therefore there must be an implementation for converting to the required type:
+```java
+@JsTypeHandler
+public class JQueryTypeHandler implements TypeHandler<JQueryElement, String> {
+  @Autowired
+  private JQuery jQuery;
+
+  @Override
+  public JQueryElement get(String reference, WebDriver webDriver) {
+    JQueryElement result = new JQueryElement(jQuery, webDriver, reference);
+    return result;
+  }
+
+  @Override
+  public Class<JQueryElement> getTargetType() {
+    return JQueryElement.class;
+  }
+
+  public void setjQuery(JQuery jQuery) {
+    this.jQuery = jQuery;
+  }
+}
+```
+
+You have only to implement the `TypeHandler`-interface and annotated it with `@JsTypeHandler`. That's all. All type handlers will be instantiated and registered during spring context startup. 
+
+## Manual JS-Interfaces
+Besides the js-interface, you can also write a manual implementation and *Vani* will mix it like with *Spring Data*. To do this, following steps are required:
+- create a manual interface and marks it with `@ManualJavaScriptInterface`
+- write your implementation of that
+- extend your js-interface from manual interface. 
+
+So you can add additional methods to a js-interface, which implementation is declared in a normal class. For example: 
+```java
+@ManualJavaScriptInterface
+public interface ManualSomething{
+  String getSecret();
+}
+ 
+public class SomethingImpl implements ManualSomething{
+  @Autowired
+  private WebDriver webDriver;
+ 
+  public String getSecret(){
+    ...
+  }
+}
+ 
+@JavaScript(...)
+public interface Something extends ManualSomething{
+}
+```
