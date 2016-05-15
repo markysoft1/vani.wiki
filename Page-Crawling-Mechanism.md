@@ -5,6 +5,12 @@ If the start page for crawling doesn't contain any applicable urls, no more page
 
 The crawler remembers visited urls. So the same url is only visited once. If the url contains a jsessionId, it will be ignored for checking whether it was already opened.
 
+The page crawler supports two timing parameter:
+- **`vani.pageCrawler.pageLoadWaitSeconds`** - specify the time which should be wait after url is called (Default 1 second)
+- **`vani.pageCrawler.pageLoadAjaxSeconds`** - time to wait until no jQuery ajax requests are pending after the above timeout is executed (Default 1 second)
+
+These settings are injected by Spring's `@Value`. To change these parameters, you declare it in a way, that *spring* cann inject it.
+
 ## Usage
 ### Page Handler
 A page handler is called if a specific page was opened. So you can write your code, which should be executed for specific pages. The declaration is similar to *Spring*'s web controllers. There are two annotation for that:
