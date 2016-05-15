@@ -9,7 +9,7 @@ The page crawler supports two timing parameter:
 - **`vani.pageCrawler.pageLoadWaitSeconds`** - specify the time which should be wait after url is called (Default 1 second)
 - **`vani.pageCrawler.pageLoadAjaxSeconds`** - time to wait until no jQuery ajax requests are pending after the above timeout is executed (Default 1 second)
 
-These settings are injected by Spring's `@Value`. To change these parameters, you declare it in a way, that *spring* cann inject it.
+These settings are injected by Spring's `@Value`. To change these parameters, you must declare it in a way, that *spring* can inject it.
 
 ## Usage
 ### Page Handler
