@@ -22,7 +22,7 @@ public interface JQuery{
 ```
 Or with mutliple source files and filesystem path:
 ```java
-@JavaScript(sources = {"classpath:org/vani/javascript/jquery-2.2.1.js","website/scripts/my.js"})
+@JavaScript(sources = {"classpath:org/markysoft/vani/javascript/jquery-2.2.1.js","website/scripts/my.js"})
 public interface JQuery{
   ...
 }
